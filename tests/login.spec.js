@@ -19,5 +19,14 @@ test('Swag Labs: Successful user login and product page validation', async ({ pa
   const headerTitle = page.locator('[data-test="title"]');
   await expect(headerTitle).toBeVisible();
   await expect(headerTitle).toHaveText('Products');
+
+  module.exports = defineConfig({
+
+    webServer: {
+        command: 'npm run dev',             
+        url: 'http://localhost:5173',      
+        reuseExistingServer: !process.env.CI,
+    },
+  });
   
 });
