@@ -1,20 +1,23 @@
 const { test, expect } = require('@playwright/test');
 
-test('Practice Login Test on a real open sandbox', async ({ page }) => {
-  // 1. Go to a secure but open practice testing site
-  await page.goto('https://the-internet.herokuapp.com/login');
+test('Swag Labs: Successful user login and product page validation', async ({ page }) => {
+  
+  // go to sandbox web app
+  await page.goto('https://www.saucedemo.com/');
 
-  // 2. These selectors match the actual HTML attributes of this practice page
-  await page.locator('#username').fill('tomsmith');
-  await page.locator('#password').fill('SuperSecretPassword!');
+  // fill in the username and password fields with valid credentials
+  await page.locator('[data-test="username"]').fill('standard_user');
+  await page.locator('[data-test="password"]').fill('secret_sauce');
 
-  // 3. Click the login submit button
-  await Promise.all([
-    page.waitForNavigation({ waitUntil: 'commit' }), 
-    page.getByRole('button', { name: /🔑 login/i }).click()
-  ]);
+  // click the login button 
+  await page.locator('[data-test="login-button"]').click();
 
-  // 4. Verify that the success alert message appears on screen
-  const flashMessage = page.locator('#flash');
-  await expect(flashMessage).toContainText('You logged into a secure area!');
+  // ensure url has changed
+  await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
+
+  // validate that the product page is displayed by checking for the presence of the header title
+  const headerTitle = page.locator('[data-test="title"]');
+  await expect(headerTitle).toBeVisible();
+  await expect(headerTitle).toHaveText('Products');
+  
 });
