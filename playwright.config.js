@@ -72,10 +72,26 @@ export default defineConfig({
   ],
 
   /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
+  // webServer: [
+  //   {
+  //     // 1. Starts your Frontend
+  //     command: 'npm run dev',              
+      
+  //     // Tell Playwright to exit the QA folder and enter your main project folder
+  //     cwd: '../rag-governance',                 
+      
+  //     url: 'http://localhost:5173',        
+  //     reuseExistingServer: !process.env.CI,
+  //   },
+  //   {
+  //     // 2. Starts your FastAPI Backend
+  //     command: 'python -m uvicorn main:app --reload', 
+      
+  //     // Tell Playwright to exit the QA folder, enter your project, and go to the backend
+  //     cwd: '../rag-governance/backend',                     
+      
+  //     url: 'http://127.0.0.1:8000',        
+  //     reuseExistingServer: !process.env.CI,
+  //   }
+  // ],
 });
-
