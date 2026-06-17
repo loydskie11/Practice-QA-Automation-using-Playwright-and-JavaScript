@@ -1,0 +1,32 @@
+name: Playwright QA Pipeline
+
+# This tells GitHub to run this pipeline every time you push code to the main branch
+on:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    # tells GitHub to run the pipeline on a Linux machine
+    runs-on: ubuntu-latest
+
+    steps:
+    # Step 1: Checkout the repository so we can access the code
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    # Step 2: Install Node.js
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 18
+
+    # Step 3: Install Playwright and its dependencies
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+
+    # Step 4: Run the specific cloud-friendly test we just made
+    - name: Run Playwright tests
+      run: npx playwright test tests/ci-practice.spec.js
